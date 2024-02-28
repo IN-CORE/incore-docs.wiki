@@ -4,11 +4,11 @@
 For Galveston, cost table is given (but need to adjust for the inflation), then based on the foundation type (bsmt_typ) updated in the new galveston inventory, and the foot_sq column we can calculate the cost.
 ![image](https://github.com/IN-CORE/incore-docs/assets/12547573/fa47d276-1045-49a2-84ec-e527ecba9255)
 
-### bsmt_typ 
-0: not identified and can be assumed slab on grade (1ft from the ground)
-1: slab on grade (1ft from the ground)
-2: crawlspace (5ft from the ground)
-3: Pile (10ft from the ground)
+### bsmt_type 
+* 0: not identified and can be assumed slab on grade (1ft from the ground)
+* 1: slab on grade (1ft from the ground)
+* 2: crawlspace (5ft from the ground)
+* 3: Pile (10ft from the ground)
 
 Retrofit Cost Analysis Implementation Design:
 
