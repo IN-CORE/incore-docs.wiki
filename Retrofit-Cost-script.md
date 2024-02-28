@@ -1,6 +1,6 @@
 ## Galveston
 
-For SLC, retrofit cost is given as a table with "guid" "cost" as it is without any calculation
+
 For Galveston, cost table is given (but need to adjust for the inflation), then based on the foundation type (bsmt_typ) updated in the new galveston inventory, and the foot_sq column we can calculate the cost.
 
 bsmt_typ 
@@ -16,6 +16,7 @@ Use "retrofit strategy" as keyword to implement different method for calculating
 Output: A table with "guid", "cost" (maybe a field for total cost as well)
 
 ## SLC
+For SLC, retrofit cost is given as a table with "guid" "cost" as it is without any calculation
 
 * the retrofit cost for each building has pre calculate already and recorded in the input table
   * not every buildings has the cost
