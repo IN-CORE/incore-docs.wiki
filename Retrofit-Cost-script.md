@@ -18,7 +18,7 @@ Output: A table with "guid", "cost" (maybe a field for total cost as well)
 ## SLC
 
 * the retrofit cost for each building has pre calculate already and recorded in the input table
-* not every buildings has the cost
+** not every buildings has the cost
 * the output retrofit cost will only need to have two columns, 'guid' and 'retrofit_cost'
 * the output should only have the rows that only exists in the retrofit strategy table
 * to do this, the inner join between the input building inventory and retrofit strategy needed
