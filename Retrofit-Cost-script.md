@@ -4,7 +4,7 @@
 For Galveston, cost table is given (but need to adjust for the inflation), then based on the foundation type (bsmt_typ) updated in the new galveston inventory, and the foot_sq column we can calculate the cost.
 ![image](https://github.com/IN-CORE/incore-docs/assets/12547573/fa47d276-1045-49a2-84ec-e527ecba9255)
 
-### bsmt_type 
+### bsmt_typ
 * 0: not identified and can be assumed slab on grade (1ft from the ground)
 * 1: slab on grade (1ft from the ground)
 * 2: crawlspace (5ft from the ground)
@@ -12,9 +12,15 @@ For Galveston, cost table is given (but need to adjust for the inflation), then 
 
 Retrofit Cost Analysis Implementation Design:
 
-Inputs: Retrofit Strategy, Building Inventory, Retrofit Cost Table (optional)
-Use "retrofit strategy" as keyword to implement different method for calculating
-Output: A table with "guid", "cost" (maybe a field for total cost as well)
+### Inputs: 
+* Retrofit Strategy: comes from data service 
+* Building Inventory: comes from data service
+* Retrofit Cost Table (optional): created from the image manually then saved with the script
+* Use "retrofit strategy" as keyword to implement different method for calculating
+
+### Outputs: 
+* a csv table with "guid", "retrofit_cost"
+* a json file that contains total cost information
 
 ### Step 1. convert image to table
 * The column for bsmt 0 and 1 is Slab on Grade
@@ -36,6 +42,17 @@ Output: A table with "guid", "cost" (maybe a field for total cost as well)
 ## SLC
 For SLC, retrofit cost is given as a table with "guid" "cost" as it is without any calculation
 
+Retrofit Cost Analysis Implementation Design:
+
+### inputs
+* retrofit cost table: static csv table
+* retrofit strategy: comes from data service
+
+### outputs
+* a csv table with 'guid' and 'retrofit_cost'
+* a json file that contains total_cost information
+
+### note
 * the retrofit cost for each building has pre calculate already and recorded in the input table
   * not every buildings has the cost
 * the output should only have the rows that only exists in the retrofit strategy table
