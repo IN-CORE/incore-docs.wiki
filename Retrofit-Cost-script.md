@@ -3,7 +3,7 @@
 
 For Galveston, cost table is given (but need to adjust for the inflation), then based on the foundation type (bsmt_typ) updated in the new galveston inventory, and the foot_sq column we can calculate the cost.
 
-bsmt_typ 
+### bsmt_typ 
 0: not identified and can be assumed slab on grade (1ft from the ground)
 1: slab on grade (1ft from the ground)
 2: crawlspace (5ft from the ground)
@@ -14,6 +14,23 @@ Retrofit Cost Analysis Implementation Design:
 Inputs: Retrofit Strategy, Building Inventory, Retrofit Cost Table (optional)
 Use "retrofit strategy" as keyword to implement different method for calculating
 Output: A table with "guid", "cost" (maybe a field for total cost as well)
+
+### Step 1. convert image to table
+* The column for bsmt 0 and 1 is Slab on Grade
+* The column for bsmt 2 is Slab Separation
+* The column for bsmt 3 is Open foundation
+
+### Step 2. calculate the retrofit cost
+* From shpaefile's dbf file, get bsmt_type and sq_foot.
+* The bsmt_type should be connected to the table created in step 1
+* Also, the given retrofit table, associate the guid to see what elevation the each building has
+* Then, calculate the cost by multiplying the cost from the step 1 table by using the bsmt_type and elevation to sq_foot.
+* Apply inflation to the cost by multiplying the value of 1.79
+
+### Step 3. create output file
+* create the same output file as SLC retrofit cost
+* output csv should have guid and cost
+* output json should have total cost
 
 ## SLC
 For SLC, retrofit cost is given as a table with "guid" "cost" as it is without any calculation
