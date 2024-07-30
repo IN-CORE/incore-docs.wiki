@@ -7,15 +7,15 @@
     -	when kartoza was chosen there is not official goeserver docker release
     -	the reason why kartoza was set in in [here](https://opensource.ncsa.illinois.edu/confluence/display/INCORE1/History+of+geoserver+docker+in+IN-CORE)
 ## Things to check
-1.	Kartoza and official image's data mounting points are different 
+-	Kartoza and official image's data mounting points are different 
 -	katoza: /opt/geoserver/data_dir
 -	official: /opt/geoserver_data
-2.	Modification 
+## Modification 
 -	there are hardcoded data path and url of the namespace
 -	those are recorded in xml files
-3.	there is a script in dev-scripts repository [utils/geoserver_utils/fix_datastore_url.py](https://github.com/IN-CORE/dev-scripts/blob/master/utils/geoserver_utils/fix_datastore_url.py)
-4.	the script will scan the xml files then will replace necessary path and URLs
-5.	after script ran, the geoserver pod must be restarted
+-	there is a script in dev-scripts repository [utils/geoserver_utils/fix_datastore_url.py](https://github.com/IN-CORE/dev-scripts/blob/master/utils/geoserver_utils/fix_datastore_url.py)
+	the script will scan the xml files then will replace necessary path and URLs
+-	after script ran, the geoserver pod must be restarted
 ## General problems in upgrading
 ### POST/DELETE and preview are working
 -	posting and deleting from incore-services were working okay. 
