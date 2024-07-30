@@ -1,11 +1,11 @@
 # Upgrade from Kartoza to official geoserver
 ## Reason for the upgrade
 -	Current geoserver kartoza 2.17.1 is too old 
--	current version is 2.23.x
--	there was security issue in the version that we are using
+    -	current version is 2.23.x
+    -	there was security issue in the version that we are using
 -	Decided to use official geoserver 
--	when kartoza was chosen there is not official goeserver docker release
--	the reason why kartoza was set in in [here](https://opensource.ncsa.illinois.edu/confluence/display/INCORE1/History+of+geoserver+docker+in+IN-CORE)
+    -	when kartoza was chosen there is not official goeserver docker release
+    -	the reason why kartoza was set in in [here](https://opensource.ncsa.illinois.edu/confluence/display/INCORE1/History+of+geoserver+docker+in+IN-CORE)
 ## Things to check
 1.	Kartoza and official image's data mounting points are different 
 1.	katoza: /opt/geoserver/data_dir
