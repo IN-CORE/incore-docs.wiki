@@ -8,11 +8,11 @@
     -	the reason why kartoza was set in in [here](https://opensource.ncsa.illinois.edu/confluence/display/INCORE1/History+of+geoserver+docker+in+IN-CORE)
 ## Things to check
 1.	Kartoza and official image's data mounting points are different 
-1.	katoza: /opt/geoserver/data_dir
-2.	official: /opt/geoserver_data
+-	katoza: /opt/geoserver/data_dir
+-	official: /opt/geoserver_data
 2.	Modification 
-1.	there are hardcoded data path and url of the namespace
-2.	those are recorded in xml files
+-	there are hardcoded data path and url of the namespace
+-	those are recorded in xml files
 3.	there is a script in dev-scripts repository [utils/geoserver_utils/fix_datastore_url.py](https://github.com/IN-CORE/dev-scripts/blob/master/utils/geoserver_utils/fix_datastore_url.py)
 4.	the script will scan the xml files then will replace necessary path and URLs
 5.	after script ran, the geoserver pod must be restarted
